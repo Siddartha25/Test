@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin</title>
+<style>
+body{background:#0b0b12;color:#ececf4;font:14px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;margin:0;padding:24px;max-width:1100px;margin:auto}
+h2{margin:28px 0 10px}table{border-collapse:collapse;width:100%;background:#12121b}
+th,td{border-bottom:1px solid #23232f;padding:7px 10px;text-align:left;vertical-align:top}th{color:#9a9ab0;font-weight:600}
+.bar{background:#ff7a2f;height:10px;border-radius:4px}.muted{color:#9a9ab0}a,button{color:#ff7a2f}
+.cards{display:flex;gap:12px;flex-wrap:wrap}.card{background:#12121b;border:1px solid #23232f;border-radius:10px;padding:12px 16px;min-width:150px}.card b{font-size:24px;display:block}
+.wrap{overflow:auto}
+</style></head><body>
+<h1>Funnel dashboard</h1><p class="muted" id="meta"></p>
+<div id="out">Loading...</div>
+<script>
+const key = new URLSearchParams(location.search).get('key') || '';
+const ORDER = ['page_view','view_content','scroll_50','video_play','time_15s','add_to_cart','initiate_checkout','address_started','address_completed','reservation_submitted','waitlist_joined'];
+const pct = (a, b) => b ? (a / b * 100).toFixed(1) + '%' : '-';
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function funnel(events) {
+  const by = {};
+  events.forEach((e) => (by[e.event] ||= new Set()).add(e.session_id));
+  const top = (by.page_view || new Set()).size;
+  let prev = top;
+  return ORDER.filter((k) => by[k]).map((k) => { const n = by[k].size; const row = { k, n, ofTop: pct(n, top), ofPrev: pct(n, prev), w: top ? n / top * 100 : 0 }; prev = n; return row; });
+}
+function funnelTable(rows) {
+  return `<table><tr><th>Step</th><th>Sessions</th><th>% of visitors</th><th>% of previous</th><th></th></tr>${rows.map((r) => `<tr><td>${r.k}</td><td>${r.n}</td><td>${r.ofTop}</td><td>${r.ofPrev}</td><td style="width:30%"><div class="bar" style="width:${r.w}%"></div></td></tr>`).join('')}</table>`;
+}
+function group(events, field) {
+  const g = {};
+  events.forEach((e) => (g[e[field] || '(none)'] ||= []).push(e));
+  return Object.entries(g).map(([k, ev]) => {
+    const s = (n) => new Set(ev.filter((e) => e.event === n).map((e) => e.session_id)).size;
+    const v = s('page_view');
+    return { k, v, atc: s('add_to_cart'), ic: s('initiate_checkout'), ac: s('address_completed'), res: s('reservation_submitted'), wl: s('waitlist_joined') };
+  }).sort((a, b) => b.v - a.v);
+}
+function groupTable(rows, label) {
+  return `<table><tr><th>${label}</th><th>Visitors</th><th>Add to cart</th><th>Checkout</th><th>Address done</th><th>Reserved</th><th>Reserve rate</th><th>Waitlist</th></tr>${rows.map((r) => `<tr><td>${esc(r.k)}</td><td>${r.v}</td><td>${r.atc} (${pct(r.atc, r.v)})</td><td>${r.ic} (${pct(r.ic, r.v)})</td><td>${r.ac} (${pct(r.ac, r.v)})</td><td>${r.res}</td><td>${pct(r.res, r.v)}</td><td>${r.wl}</td></tr>`).join('')}</table>`;
+}
+fetch('/api/stats?key=' + encodeURIComponent(key)).then((r) => { if (!r.ok) throw new Error('Unauthorized. Add ?key=YOUR_ADMIN_KEY'); return r.json(); }).then(({ store, events, leads }) => {
+  document.getElementById('meta').textContent = 'Storage: ' + store;
+  const visitors = new Set(events.filter((e) => e.event === 'page_view').map((e) => e.session_id)).size;
+  const reserved = leads.filter((l) => l.kind === 'checkout_intent');
+  const wl = leads.filter((l) => l.kind === 'waitlist');
+  document.getElementById('out').innerHTML = `
+  <div class="cards"><div class="card"><b>${visitors}</b>Visitors</div><div class="card"><b>${reserved.length}</b>Reservations</div><div class="card"><b>${pct(reserved.length, visitors)}</b>Visitor to reservation</div><div class="card"><b>${wl.length}</b>Waitlist contacts</div></div>
+  <h2>Funnel</h2>${funnelTable(funnel(events))}
+  <h2>By price variant</h2>${groupTable(group(events, 'variant'), 'Variant')}
+  <h2>By campaign</h2>${groupTable(group(events, 'utm_campaign'), 'utm_campaign')}
+  <h2>By creative</h2>${groupTable(group(events, 'utm_content'), 'utm_content')}
+  <h2>By device</h2>${groupTable(group(events, 'device'), 'Device')}
+  <h2>Reservations (${reserved.length})</h2><div class="wrap"><table><tr><th>Time</th><th>Name</th><th>Phone</th><th>City</th><th>PIN</th><th>Qty</th><th>Variant</th><th>Campaign</th></tr>${reserved.slice().reverse().map((l) => `<tr><td>${esc(l.created_at)}</td><td>${esc(l.name)}</td><td>${esc(l.phone)}</td><td>${esc(l.city)}</td><td>${esc(l.pincode)}</td><td>${esc(l.quantity)}</td><td>${esc(l.variant)}</td><td>${esc(l.utm_campaign)}</td></tr>`).join('')}</table></div>
+  <h2>Waitlist (${wl.length})</h2><div class="wrap"><table><tr><th>Time</th><th>Email</th><th>WhatsApp</th><th>Fair price</th><th>Variant</th><th>Campaign</th></tr>${wl.slice().reverse().map((l) => `<tr><td>${esc(l.created_at)}</td><td>${esc(l.email)}</td><td>${esc(l.phone)}</td><td>${esc(l.survey)}</td><td>${esc(l.variant)}</td><td>${esc(l.utm_campaign)}</td></tr>`).join('')}</table></div>`;
+}).catch((e) => (document.getElementById('out').textContent = e.message));
+</script></body></html>

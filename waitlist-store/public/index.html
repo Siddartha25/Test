@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Hole Lamp | Pre-launch</title>
+<meta name="description" content="A sculptural black hole lamp. Join the waitlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Marcellus&family=Shippori+Mincho:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    var id = window.STORE_CONFIG.metaPixelId;
+    if (!id) return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', id);
+  });
+</script>
+</head>
+<body>
+<div class="bg"></div>
+<div class="page">
+
+<header class="head">
+  <div class="wrap head-row">
+    <a class="logo" href="#top" id="logoLink"><span class="wordmark brandName"></span><span class="logo-bar"></span><span class="logo-jp" id="logoJp"></span></a>
+    <nav class="nav"><a href="#top" data-nav>Lamp</a><a href="#gallery" data-nav>Gallery</a><a href="#faqs" data-nav>FAQs</a></nav>
+    <button class="mini-cta mono" id="miniCta">Buy now</button>
+  </div>
+</header>
+
+<main id="top">
+  <section id="viewProduct" class="view active">
+    <div class="hero">
+      <div class="wrap">
+        <div class="hero-title">
+          <h1 class="h1 disp"><span class="hatch" id="h1a"></span> <span id="h1b"></span></h1>
+          <div class="tag disp" id="tag"></div>
+        </div>
+        <div class="hero-grid">
+          <div class="buy">
+            <div class="price-row">
+              <div class="price disp"><span id="pPrice"></span></div>
+              <div class="offer">
+                <div class="offer-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.4 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></div>
+                <div><div class="offer-title disp">Special price</div><div class="offer-sub"><s id="pMrp"></s> MRP</div></div>
+              </div>
+            </div>
+            <ul class="bullets" id="pBullets"></ul>
+            <p class="note"><strong>Good to know.</strong> <span id="pNote"></span></p>
+            <div class="buy-row">
+              <div class="qty"><button type="button" data-q="-1">-</button><span id="qty">1</span><button type="button" data-q="1">+</button></div>
+              <button class="cta" id="buyNow">Buy now <span class="ar">&rarr;</span></button>
+            </div>
+            <button class="cta-ghost mono" id="addCart">Add to cart</button>
+            <p class="ship-line"><strong>Shipping.</strong> Flat ₹<span class="fee"></span> delivery anywhere in India, added when we ship.</p>
+          </div>
+          <div class="gal" id="gallery">
+            <div class="gal-frame"><div class="gal-track" id="galTrack"></div>
+              <button class="gal-arrow left" id="galPrev" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button class="gal-arrow right" id="galNext" aria-label="Next"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+            <div class="gal-dots" id="galDots"></div>
+            <video id="video" class="video" controls playsinline preload="none" hidden></video>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="specs-band"><div class="wrap"><div class="specs" id="specs"></div></div></div>
+
+    <section class="compare"><div class="wrap split">
+      <div class="split-head">
+        <h2 class="h2 disp" id="secTitle"></h2>
+        <p class="lede" id="secLede"></p>
+        <div class="dim-grid" id="dimGrid"></div>
+      </div>
+      <div class="pair" id="pair"></div>
+    </div></section>
+
+    <section class="faq-sec" id="faqs"><div class="wrap split">
+      <div class="split-head"><h2 class="h2 disp">Good<br>to know</h2></div>
+      <div class="faq" id="faqList"></div>
+    </div></section>
+  </section>
+
+  <section id="viewCheckout" class="view"><div class="wrap">
+    <div class="checkout">
+      <button class="plink back mono" id="backBtn">&larr; Back</button>
+      <h2 class="h2 disp small-h">Checkout</h2>
+      <div class="summary"><img id="sumImg" alt=""><div><strong id="sumName"></strong><span id="sumQty"></span></div><b id="sumPrice"></b></div>
+      <form id="form" novalidate>
+        <label>Full name<input name="name" autocomplete="name" required><em></em></label>
+        <label>Email<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required><em></em></label>
+        <label>Mobile number<input name="phone" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit number" required><em></em></label>
+        <label>Address<textarea name="address" rows="2" autocomplete="street-address" placeholder="House no, street, area" required></textarea><em></em></label>
+        <div class="row">
+          <label>City<input name="city" autocomplete="address-level2" required><em></em></label>
+          <label>Pincode<input name="pincode" inputmode="numeric" maxlength="6" autocomplete="postal-code" required><em></em></label>
+        </div>
+        <label>State<select name="state" required><option value="">Select state</option></select><em></em></label>
+        <div class="totals">
+          <div><span>Item total</span><span id="tItems"></span></div>
+          <div><span>Delivery Charges</span><span>₹<span class="fee"></span></span></div>
+          <div class="grand"><span>Total</span><span id="tTotal"></span></div>
+        </div>
+        <label class="check"><input type="checkbox" name="consent"><span>I agree to be contacted regarding the fulfilemnt of my order.</span><em></em></label>
+        <button class="cta full" type="submit">Proceed to pay <span class="ar">&rarr;</span></button>
+      </form>
+    </div>
+  </div></section>
+
+  <section id="viewLoader" class="view"><div class="wrap"><div class="center"><div class="spinner"></div><p class="mono">Processing...</p></div></div></section>
+
+  <section id="viewResult" class="view"><div class="wrap">
+    <div class="center result">
+      <img id="resultImg" alt="">
+      <h2 class="h2 disp small-h">Oops, we're out of stock</h2>
+      <p>Sorry, we're out of stock right now. Confirm your contact below and we'll notify you as soon as we're stocked up.</p>
+      <form id="waitForm" novalidate>
+        <input class="wl-input" name="email" type="email" placeholder="Your email" autocomplete="email">
+        <input class="wl-input" name="phone" inputmode="numeric" maxlength="10" placeholder="Phone number">
+        <em id="waitErr"></em>
+        <button class="cta full" type="submit">Notify me at launch</button>
+      </form>
+      <button class="plink" id="skipBtn">No thanks</button>
+      <p class="wl-ok" id="waitDone" hidden>You're on the list. We'll be in touch.</p>
+    </div>
+  </div></section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-signup">
+      <div><div class="foot-h disp">Get notified about new products</div><p class="foot-p">Be the first to hear when we launch something new. No spam.</p></div>
+      <div>
+        <form class="wl-row" id="footForm" novalidate>
+          <input class="wl-input mono" name="email" type="email" placeholder="Your email" autocomplete="email">
+          <button class="wl-btn mono" type="submit">Notify me</button>
+        </form>
+        <p class="wl-err" id="footErr"></p>
+        <p class="wl-ok" id="footOk" hidden>You're on the list.</p>
+        <p class="fine">We store your email only to tell you about new products.</p>
+      </div>
+    </div>
+    <div class="foot-brand">
+      <div class="foot-tag-wrap"><a class="logo logo-lg"><span class="wordmark brandName"></span><span class="logo-bar"></span><span class="logo-jp" id="logoJp2"></span></a><div class="foot-tag disp" id="footTag"></div></div>
+      <div class="foot-cols">
+        <div class="foot-col"><span class="foot-col-h">Contact</span><a class="foot-link icon-link" id="mailLink"></a></div>
+        <div class="foot-col"><span class="foot-col-h">Policies</span><a class="foot-link" href="privacy.html" target="_blank" id="privacy">Privacy</a></div>
+      </div>
+    </div>
+    <div class="legal mono">&copy; <span id="yr"></span> <span class="brandName"></span> &middot; India &middot; Pre-launch. Product images are illustrative. All rights reserved.</div>
+  </div>
+</footer>
+
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-bg" id="drawerBg"></div>
+  <div class="drawer-panel">
+    <div class="drawer-head"><strong class="disp">Your cart</strong><button class="plink mono" id="drawerClose">Close</button></div>
+    <div id="drawerBody"></div>
+    <button class="cta full" id="drawerCheckout">Checkout <span class="ar">&rarr;</span></button>
+  </div>
+</aside>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
